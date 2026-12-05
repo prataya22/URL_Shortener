@@ -1,29 +1,34 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
-    <main>
-      <section className="relative isolate flex min-h-[calc(100vh-3.5rem)] flex-col items-center justify-center overflow-hidden bg-linear-to-br from-slate-950 via-indigo-950 to-slate-900 px-6 text-white">
-        <div className="pointer-events-none absolute -left-24 top-1/4 h-72 w-72 rounded-full bg-cyan-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-indigo-400/20 blur-3xl" />
-        <div className="relative z-10 flex flex-col items-center">
-          <h1 className="text-center text-4xl font-bold sm:text-6xl">
-            Welcome to <span className="text-cyan-300">BitLinks</span>
+    <main className="relative isolate flex flex-1 items-center overflow-hidden px-5 py-16 text-white sm:px-8">
+      <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-indigo-400/15 blur-3xl" />
+      <section className="relative z-10 mx-auto w-full max-w-6xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/8 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-cyan-200">
+            Fast. Clean. Reliable.
+          </div>
+          <h1 className="text-balance text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+            Short links, <span className="text-cyan-300">big impact.</span>
           </h1>
-          <p className="mt-3 text-center text-lg text-slate-300 sm:text-2xl">
-            Your trusted URL Shortener
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-xl sm:leading-8">
+            Turn long, cluttered URLs into memorable links you can share anywhere.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <a
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link
               href="/shorten"
-              className="rounded-xl bg-cyan-400 px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-cyan-950/30 transition-colors hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+              className="rounded-xl bg-cyan-400 px-7 py-3.5 font-bold text-slate-950 shadow-xl shadow-cyan-950/30 transition-all hover:-translate-y-0.5 hover:bg-cyan-300"
             >
-              Shorten a URL
-            </a>
-            <a
+              Create a short link
+            </Link>
+            <Link
               href="/about"
-              className="rounded-xl border border-white/25 bg-white/5 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="rounded-xl border border-white/15 bg-white/5 px-7 py-3.5 font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-white/10"
             >
               Learn More
-            </a>
+            </Link>
           </div>
         </div>
       </section>

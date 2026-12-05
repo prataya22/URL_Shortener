@@ -2,34 +2,32 @@ import Link from "next/link";
 
 const Navbar = () => {
   return (
-    <nav className="h-14 bg-linear-to-r from-slate-950/95 via-indigo-950/90 to-slate-950/95 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-slate-950/20 text-white px-3 flex justify-between items-center">
-      <div className="text-2xl font-bold logo"><Link href="/">BitLinks</Link></div>
-      <ul className="flex gap-4 items-center">
+    <nav className="sticky top-0 z-50 border-b border-white/8 bg-slate-950/80 px-4 backdrop-blur-xl sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between">
+        <Link href="/" className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+          <span className="text-cyan-300">Bit</span>Links
+        </Link>
+        <ul className="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
         <li>
-          <Link href="/">Home</Link>
+          <Link className="transition-colors hover:text-cyan-300" href="/">Home</Link>
         </li>
         <li>
-          <Link href="/about">About</Link>
+          <Link className="transition-colors hover:text-cyan-300" href="/about">About</Link>
         </li> 
         <li>
-          <Link href="/shorten">Shorten</Link>
+          <Link className="transition-colors hover:text-cyan-300" href="/shorten">Shorten</Link>
         </li>
         <li>
-          <Link href="/contact">Contact Us</Link>
+          <Link className="transition-colors hover:text-cyan-300" href="/contact">Contact</Link>
         </li>
-        <li className="flex gap-3">
-          <Link href="/shorten">
-            <button className="bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-950/30 transition-colors hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 font-semibold py-2 px-4 rounded-xl">
-              Try Now
-            </button>
-          </Link>
-          <Link href="/signup">
-            <button className="bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-950/30 transition-colors hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 font-semibold py-2 px-4 rounded-xl">
-              Sign Up
-            </button>
-          </Link>
-        </li>
-      </ul>
+        </ul>
+        <Link
+          href="/shorten"
+          className="rounded-xl bg-cyan-400 px-4 py-2 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-950/20 transition-all hover:-translate-y-0.5 hover:bg-cyan-300 sm:px-5"
+        >
+          Try now
+        </Link>
+      </div>
     </nav>
   );
 };
